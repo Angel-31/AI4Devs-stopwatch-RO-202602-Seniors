@@ -1,13 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Timer and Countdown</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronómetro y Cuenta Atrás</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Timer and Countdown</h1>
-<script src="script.js"></script>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Modo dual</p>
+      <h1>Cronómetro y Cuenta Atrás</h1>
+      <p class="subtitle">Diseño grande, claro y enfocado en pantalla.</p>
+    </header>
+
+    <section class="timer-card">
+      <div class="mode-switch" role="tablist" aria-label="Cambiar modo">
+        <button id="stopwatchTab" class="tab active" type="button" aria-selected="true">
+          Cronómetro
+        </button>
+        <button id="countdownTab" class="tab" type="button" aria-selected="false">
+          Cuenta atrás
+        </button>
+      </div>
+
+      <div class="display-wrap">
+        <div class="status-row">
+          <span id="modeLabel" class="badge">Cronómetro</span>
+          <button id="fullscreenBtn" class="ghost-btn" type="button">Pantalla completa</button>
+        </div>
+
+        <div id="mainDisplay" class="display" aria-live="polite">
+          00:00:00.0
+        </div>
+      </div>
+
+      <div id="countdownInputs" class="countdown-inputs hidden">
+        <div class="input-group">
+          <label for="hours">Horas</label>
+          <input id="hours" type="number" min="0" max="99" value="0">
+        </div>
+        <div class="input-group">
+          <label for="minutes">Minutos</label>
+          <input id="minutes" type="number" min="0" max="59" value="5">
+        </div>
+        <div class="input-group">
+          <label for="seconds">Segundos</label>
+          <input id="seconds" type="number" min="0" max="59" value="0">
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="action-btn primary" type="button">Iniciar</button>
+        <button id="pauseBtn" class="action-btn secondary" type="button">Pausar</button>
+        <button id="resetBtn" class="action-btn danger" type="button">Reset</button>
+      </div>
+
+      <div class="quick-actions">
+        <button class="chip" type="button" data-preset="60">1 min</button>
+        <button class="chip" type="button" data-preset="300">5 min</button>
+        <button class="chip" type="button" data-preset="600">10 min</button>
+        <button class="chip" type="button" data-preset="1800">30 min</button>
+      </div>
+
+      <p id="helperText" class="helper">
+        Pulsa iniciar para comenzar el cronómetro.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
